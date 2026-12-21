@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { HolidayBanner } from "@/components/holiday-banner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CartProvider } from "@/components/cart/cart-context";
 import { RouteFocus } from "@/components/route-focus";
 import { getReglagesSite } from "@/lib/site-content";
+import { isHolidayNoticeOpen } from "@/lib/holiday-notice";
 import { brevoConfigured } from "@/lib/brevo";
 import { sentryIngestOrigin } from "@/lib/sentry-ingest";
 import { FOCUS_RING_DARK } from "@/lib/ui";
@@ -53,8 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * JSON-LD `Organization` + `WebSite` persistant (issue #87d) : posé une fois
  * ici plutôt que dupliqué page par page — aide les crawlers (et
  * LLM-crawlers) à qualifier l'éditeur du site sur CHAQUE page, pas
- * seulement `/souscription` (qui garde son propre graphe `DonateAction`,
- * plus spécifique à la campagne). Constante FIGÉE construite en code,
+ * seulement l'accueil. Constante FIGÉE construite en code,
  * jamais de contenu CMS : hors de la règle `SafeHtml` (`src/app/CLAUDE.md`),
  * qui vise le HTML éditorial injecté.
  */
@@ -142,6 +143,7 @@ export default async function RootLayout({
         </a>
         <CartProvider>
           <RouteFocus />
+          <HolidayBanner renderedOpen={isHolidayNoticeOpen(new Date())} />
           <SiteHeader />
           <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
             {children}
