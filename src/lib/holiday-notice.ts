@@ -1,12 +1,13 @@
 import { isoDayParis } from "./format";
 
 /**
- * Bandeau des vacances de fin d'année (client 2026-12-21). La fenêtre du
- * bandeau EST celle de l'annonce : jours de PARIS, bornes incluses — les
- * commandes passées du 22/12 au 4/01 partent le 5/01. Hors fenêtre, rien ne
- * s'affiche : aucun geste ni déploiement n'est nécessaire le 5 janvier.
+ * Bandeau des vacances de fin d'année (client 2026-12-21). Jours de
+ * PARIS, bornes incluses. Le bandeau est visible dès la veille (21/12, demande
+ * du client) ; l'annonce, elle, porte sur les commandes passées du 22/12 au
+ * 4/01, qui partent le 5/01. Hors fenêtre, rien ne s'affiche : aucun
+ * geste ni déploiement n'est nécessaire le 5 janvier.
  */
-const FIRST_DAY = "2026-12-22";
+const FIRST_DAY = "2026-12-21";
 const LAST_DAY = "2027-01-04";
 
 export const HOLIDAY_NOTICE_TEXT =
