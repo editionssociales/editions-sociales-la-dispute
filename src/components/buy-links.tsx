@@ -12,6 +12,7 @@ import {
   lotPriceEuros,
 } from "@/lib/shipping-core";
 import { BookPrice } from "./book-price";
+import { DeliveryDelay } from "./delivery-delay";
 import { EpubTag } from "./epub-tag";
 import { Button } from "./button";
 import { NewTabMark } from "./new-tab-mark";
@@ -64,7 +65,11 @@ export function BuyLinksList({
   // Plus de « En stock » (retour client 2026-11) : un livre commandable est en
   // stock par définition. Le stock n'est dit que lorsqu'il compte pour
   // l'acheteur (`lowStock` : bientôt épuisé), avant le délai de livraison.
-  const deliveryCopy = `Livraison ${livraisonDelai}`;
+  const deliveryCopy = (
+    <>
+      Livraison <DeliveryDelay delai={livraisonDelai} />
+    </>
+  );
   const lowStockLine = book.lowStock ? (
     <p className="mt-2 font-sans text-xs font-extrabold uppercase tracking-[.04em] text-brick">
       {lowStockLabel(book.lowStock)}

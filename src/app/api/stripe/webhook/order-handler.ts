@@ -7,6 +7,7 @@ import {
   type CheckoutBookLookup,
   type DecodedCheckoutLine,
 } from "@/lib/checkout-core";
+import { deliveryDelayFor } from "@/lib/holiday-notice";
 import { getCommerceBookRecords } from "@/lib/commerce-source";
 import { getContrepartieBooksByIds } from "@/lib/contreparties";
 import { selectDonationMailer } from "@/lib/donation-mail";
@@ -406,7 +407,8 @@ async function createPaidOrderPart(
         discountTTC: order.discountTTC ?? 0,
         totalTTC: order.totalTTC,
         downloads: await buildOrderDownloads(order),
-        livraisonDelai,
+        // Reporté si le PAIEMENT tombe pendant les vacances — jamais l'heure d'envoi du mail.
+        livraisonDelai: deliveryDelayFor(livraisonDelai, new Date(createdAtEpoch * 1000)),
         // Commande sans envoi (client 2026-09-09, `Orders.shippingMethod ===
         // "aucun"`) : ni phrase d'expédition ni délai — le bloc téléchargement
         // (ci-dessus) porte seul le message.

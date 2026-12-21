@@ -6,6 +6,7 @@ import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState, 
 import { useCart } from "@/components/cart/cart-context";
 import { GoodieSuggestionRow, type GoodieSuggestion } from "@/components/cart/goodie-suggestion-row";
 import { ShelfSpines } from "@/components/cart/shelf-spines";
+import { DeliveryDelay } from "@/components/delivery-delay";
 import { FramedGrid } from "@/components/framed-grid";
 import { Button } from "@/components/button";
 import { BookCover } from "@/lib/cover";
@@ -706,7 +707,7 @@ export function CartView({
                 client 2026-08-26) — éditable au back-office (batch 3), reçu
                 en prop depuis `panier/page.tsx`. */}
             <span className="font-sans text-xs text-muted">
-              Livraison {livraisonDelai} — précommandes expédiées à parution.
+              Livraison <DeliveryDelay delai={livraisonDelai} /> — précommandes expédiées à parution.
             </span>
           </label>
           )}

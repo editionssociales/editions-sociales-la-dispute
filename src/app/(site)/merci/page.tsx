@@ -3,6 +3,7 @@ import { Container } from "@/components/container";
 import { Button } from "@/components/button";
 import { PageHero } from "@/components/page-hero";
 import { ClearCartOnConfirmation } from "@/components/cart/clear-cart-on-confirmation";
+import { DeliveryDelay } from "@/components/delivery-delay";
 import { ContactLine } from "@/components/contact-line";
 import { formatPrice } from "@/lib/format";
 import { ACCENT_BG } from "@/lib/accents";
@@ -135,7 +136,7 @@ export default async function MerciPage({
               s'expédie, la phrase reste affichée plutôt que masquée à tort. */}
           {(!order || !order.noShipment) && (
             <p className="mt-4 font-sans text-sm text-muted">
-              Livraison {livraisonDelai} — les précommandes sont expédiées à parution.
+              Livraison <DeliveryDelay delai={livraisonDelai} /> — les précommandes sont expédiées à parution.
             </p>
           )}
 
