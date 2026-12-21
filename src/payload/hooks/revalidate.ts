@@ -34,9 +34,8 @@ import type {
  * Les chemins littéraux (page d'accueil, listes) n'ont pas besoin du
  * groupe : ils correspondent à l'URL réellement visitée.
  */
-// `/panier` (suggestions goodies), `/sitemap.xml` (liste des fiches),
-// `/rencontres` (livre lié : titre/couverture, `Rencontres.image`) et
-// `/souscription` (étagère `getNewReleases`) lisent aussi le catalogue ou des
+// `/panier` (suggestions goodies), `/sitemap.xml` (liste des fiches) et
+// `/rencontres` (livre lié : titre/couverture, `Rencontres.image`) lisent aussi le catalogue ou des
 // médias : ajoutés à l'allongement de la fenêtre ISR 1 h → 24 h (audit coûts
 // Vercel 2026-08-23 + revue) — sans purge à l'édition, ils resteraient
 // jusqu'à 24 h en retard.
@@ -48,7 +47,6 @@ const CATALOGUE_LITERAL_PATHS = [
   '/panier',
   '/sitemap.xml',
   '/rencontres',
-  '/souscription',
 ]
 // Motifs en ESPACE D'URL, sans le groupe de routes : la référence Next 16
 // (`revalidatePath.md` : « a route pattern with dynamic segments like

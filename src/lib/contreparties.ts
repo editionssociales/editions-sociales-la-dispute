@@ -3,17 +3,10 @@ import * as Sentry from "@sentry/nextjs";
 import config from "@payload-config";
 import { getPayload } from "payload";
 import type { Author, Book as PayloadBook, Libelle, Media } from "@/payload-types";
-import {
-  BOOK_HOVER_EXCERPT_MAX,
-  type BookHoverCardData,
-  isUsefulBookHoverCardData,
-} from "./book-hover-card-data";
+import { BOOK_HOVER_EXCERPT_MAX } from "./book-hover-card-data";
 import { renderHtml } from "./catalogue-pg-map";
 import { cmsExcerpt, sanitizeCms } from "./cms-html";
 import type { Cover } from "./types";
-import type { ContrepartieComposition, ContrepartieItemRef } from "./contreparties-core";
-import { EDITIONS, isEditionSlug } from "./editions";
-import { formatPrice } from "./format";
 
 /**
  * Lecture Payload dédiée à la résolution des contreparties de don (composition
@@ -108,25 +101,6 @@ function toContrepartieBook(doc: PayloadBook): ContrepartieBook {
 }
 
 /**
- * `ContrepartieBook` → mini fiche au survol (`BookHoverCardData`) — `null` si
- * la fiche n'a rien d'utile à montrer au-delà du titre nu (ni prix, ni
- * extrait, ni auteurs) : l'appelant rend alors le titre nu comme aujourd'hui,
- * jamais une carte vide.
- */
-function toFiche(book: ContrepartieBook): BookHoverCardData | null {
-  const data: BookHoverCardData = {
-    title: book.title,
-    authors: book.authors,
-    editionLabel: book.edition && isEditionSlug(book.edition) ? EDITIONS[book.edition].name : null,
-    libelles: book.libelles,
-    priceLabel: formatPrice(book.price),
-    excerpt: book.excerpt,
-    coverUrl: book.cover?.url ?? null,
-  };
-  return isUsefulBookHoverCardData(data) ? data : null;
-}
-
-/**
  * Relit les fiches `books` référencées par un ensemble de slugs — un slug
  * absent de la carte retournée est simplement absent (l'appelant décide du
  * refus, cf. `souscription/actions.ts`, jamais un jet ici). Deux fiches
@@ -193,82 +167,4 @@ export async function getContrepartieBooksByIds(ids: number[]): Promise<Map<numb
     byId.set(doc.id, toContrepartieBook(doc));
   }
   return byId;
-}
-
-/**
- * Slugs référencés par UNE composition — contrairement à
- * `allContrepartieSlugs` (`contreparties-core.ts`), qui couvre les 9 paliers :
- * ne relit que ce qu'il faut pour l'étape de choix d'UN palier donné.
- */
-function compositionSlugs(composition: ContrepartieComposition): string[] {
-  const slugs = new Set<string>();
-  for (const section of composition.sections) {
-    if (section.kind === "inclus") {
-      for (const item of section.items) slugs.add(item.slug);
-    } else {
-      for (const option of section.options) {
-        for (const item of option.items) slugs.add(item.slug);
-      }
-    }
-  }
-  return [...slugs];
-}
-
-/** Un item de contrepartie résolu pour l'affichage (titre/couverture réels). */
-export interface ContrepartieDisplayItem {
-  slug: string;
-  qty: number;
-  title: string;
-  /** Cf. `ContrepartieBook.cover` — dimensions incluses, rendu au ratio réel. */
-  cover?: Cover;
-  /** Mini fiche au survol (`BookHoverCard`) — `null` si le slug est introuvable OU si la fiche n'a rien d'utile à montrer (`toFiche`) : l'appelant rend alors le titre nu. */
-  fiche: BookHoverCardData | null;
-}
-
-/** Composition d'un palier, sections dans le MÊME ordre que `contreparties-core.ts`, prêtes à afficher. */
-export type ContrepartieDisplaySection =
-  | { kind: "inclus"; label: string; items: ContrepartieDisplayItem[] }
-  | {
-      kind: "choix";
-      id: string;
-      label: string;
-      options: { id: string; label: string; items: ContrepartieDisplayItem[] }[];
-    };
-
-/**
- * Composition d'un palier → sections prêtes à afficher (titres/couvertures
- * réels), en UNE seule lecture Payload pour toute la composition. Un slug
- * introuvable (fiche pas encore créée en base) retombe sur le slug lui-même
- * comme libellé — rendu de repli propre plutôt qu'une section qui disparaît ;
- * l'audit des slugs (TODO-AUDIT, `contreparties-core.ts`) reste le filet en
- * amont, ce module ne fait jamais échouer l'affichage pour ça.
- */
-export async function getContrepartieDisplay(
-  composition: ContrepartieComposition,
-): Promise<ContrepartieDisplaySection[]> {
-  const books = await getContrepartieBooksBySlugs(compositionSlugs(composition));
-  const toDisplayItem = (item: ContrepartieItemRef): ContrepartieDisplayItem => {
-    const book = books.get(item.slug);
-    return {
-      slug: item.slug,
-      qty: item.qty,
-      title: book?.title ?? item.slug,
-      cover: book?.cover,
-      fiche: book ? toFiche(book) : null,
-    };
-  };
-  return composition.sections.map((section) =>
-    section.kind === "inclus"
-      ? { kind: "inclus", label: section.label, items: section.items.map(toDisplayItem) }
-      : {
-          kind: "choix",
-          id: section.id,
-          label: section.label,
-          options: section.options.map((option) => ({
-            id: option.id,
-            label: option.label,
-            items: option.items.map(toDisplayItem),
-          })),
-        },
-  );
 }

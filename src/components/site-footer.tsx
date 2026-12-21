@@ -84,11 +84,6 @@ function AdresseCell({ className = "", adresse }: { className?: string; adresse:
             </Link>
           </li>
           <li>
-            <Link href="/souscription" className={LINK_CLASS}>
-              Souscription
-            </Link>
-          </li>
-          <li>
             <Link href="/contact" className={LINK_CLASS}>
               Contact
             </Link>

@@ -8,14 +8,12 @@ import {
   mergeMailCommandeLot,
   mergePageContact,
   mergePageNosMaisons,
-  mergePageSouscription,
   mergePagesLegales,
   mergeReglagesSite,
   type PageAProposContent,
   type MailCommandeLotContent,
   type PageContactContent,
   type PageNosMaisonsContent,
-  type PageSouscriptionContent,
   type PagesLegalesContent,
   type ReglagesSiteContent,
 } from "./site-content-core";
@@ -107,14 +105,6 @@ export const getPageAPropos = cache(async (): Promise<PageAProposContent> => {
     "page-a-propos",
     mergePageAPropos,
     "page À propos servie avec ses textes par défaut",
-  );
-});
-
-export const getPageSouscription = cache(async (): Promise<PageSouscriptionContent> => {
-  return readGlobal(
-    "page-souscription",
-    mergePageSouscription,
-    "page Souscription servie avec ses textes par défaut",
   );
 });
 

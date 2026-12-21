@@ -15,6 +15,10 @@ import { getContrepartieBooksByIds } from "@/lib/contreparties";
  * `session_id` dans `searchParams` (Promise en Next 16) pour relire la
  * session côté Stripe. Jamais indexée : c'est une page de confirmation, pas
  * un contenu éditorial.
+ *
+ * SEULE survivante du parcours : la page `/souscription` et l'ouverture de
+ * nouveaux dons ont été retirées le 2026-12-21 (campagne close). Une session
+ * Checkout ouverte juste avant peut encore aboutir et revenir ici.
  */
 export const metadata: Metadata = {
   title: "Merci",
@@ -98,8 +102,7 @@ export default async function MerciPage({
   const donation = await lookupDonation(sessionId);
   // Issue sémantique (R3) : paiement confirmé (ou aucune info de session à
   // relire, cas générique optimiste) = bottle ; confirmation Stripe encore en
-  // cours = ocher. `/souscription/erreur` (brick) reste une page distincte,
-  // ce parcours-ci n'aboutit jamais à un échec.
+  // cours = ocher — ce parcours n'aboutit jamais à un échec.
   const tone = donation?.pending ? "ocher" : "bottle";
 
   return (
@@ -170,13 +173,6 @@ export default async function MerciPage({
           <div className="mt-8 flex flex-wrap gap-4">
             <Button href="/catalogue" variant="solid" className="px-6 py-3 text-sm tracking-[.03em]">
               Découvrir le catalogue
-            </Button>
-            <Button
-              href="/souscription"
-              variant="outline"
-              className="px-6 py-3 text-sm tracking-[.03em]"
-            >
-              Retour à la souscription
             </Button>
           </div>
 

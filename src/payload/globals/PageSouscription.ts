@@ -88,6 +88,9 @@ export const PageSouscription: GlobalConfig = {
     interface: 'PageSouscription',
   },
   admin: {
+    // Page publique retirée le 2026-12-21 : éditer ce global n'aurait plus
+    // aucun effet visible. Masqué du menu, données et schéma conservés.
+    hidden: true,
     group: 'Vie du site',
     description:
       'Titre, récit et contreparties de la page /souscription. Un champ vide garde le contenu actuel.',

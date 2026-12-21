@@ -83,8 +83,7 @@ export const FOCUS_RING_HOVER_DARK = "hover:focus-visible:outline-paper";
  * Composition NOMMÉE la plus fréquente — fond clair au repos, sombre au
  * survol : `FOCUS_RING_LIGHT` + `FOCUS_RING_HOVER_DARK`. Portée entre autres
  * par les surfaces qui s'inversent orange ↔ ink (variante `alarm` de
- * `button.tsx`, poignée de `bottom-sheet.tsx` — les deux entrées vers le
- * paiement de /souscription) : ink 5,84:1 sur l'orange au repos, paper
+ * `button.tsx`) : ink 5,84:1 sur l'orange au repos, paper
  * 17,19:1 sur l'ink au survol.
  *
  * Le `pop-yellow` de `FOCUS_RING_DARK` a été essayé sur l'orange et retiré :

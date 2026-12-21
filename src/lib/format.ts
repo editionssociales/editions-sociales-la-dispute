@@ -161,13 +161,6 @@ export function formatPrice(value?: number | null): string | null {
   return value == null ? null : PRICE_FR.format(value);
 }
 
-const INT_FR = new Intl.NumberFormat("fr-FR");
-
-/** Entier en notation française (séparateur de milliers) — compteurs, jauge. */
-export function formatInt(value: number): string {
-  return INT_FR.format(value);
-}
-
 /**
  * Joint une liste de noms à la française : virgules entre les éléments, « et »
  * avant le dernier (jamais de virgule d'Oxford) — ex. « A », « A et B »,

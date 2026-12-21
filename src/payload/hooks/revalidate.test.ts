@@ -21,7 +21,7 @@ vi.mock('next/cache', () => ({
  * d'où ces tests, `req.payload.find` mocké (aucune I/O).
  */
 
-const LISTES = ['/', '/catalogue', '/editions', '/boutique', '/panier', '/sitemap.xml', '/rencontres', '/souscription']
+const LISTES = ['/', '/catalogue', '/editions', '/boutique', '/panier', '/sitemap.xml', '/rencontres']
 // Un échantillon suffit : la purge large se reconnaît à la présence des motifs.
 const MOTIF_LARGE = '/catalogue/[edition]/[slug]'
 

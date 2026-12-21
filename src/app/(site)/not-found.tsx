@@ -61,13 +61,6 @@ export default function NotFound() {
         <Button href="/catalogue" className="px-7 py-3.5 text-sm tracking-[.04em]">
           Retour au catalogue
         </Button>
-        <Button
-          href="/souscription"
-          variant="outline"
-          className="px-7 py-3.5 text-sm tracking-[.04em]"
-        >
-          Découvrir la souscription
-        </Button>
       </div>
     </Container>
   );

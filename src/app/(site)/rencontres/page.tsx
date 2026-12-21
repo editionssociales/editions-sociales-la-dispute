@@ -153,8 +153,7 @@ export default async function RencontresPage() {
                 : "En attendant les premières dates"}
             </h2>
             <p className="mt-2 text-paper/75">
-              Parcourez le catalogue des deux maisons, ou soutenez la
-              souscription de lancement.
+              Parcourez le catalogue des deux maisons.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -164,13 +163,6 @@ export default async function RencontresPage() {
               className="px-7 py-3.5 text-sm tracking-[.04em]"
             >
               Découvrir le catalogue
-            </Button>
-            <Button
-              href="/souscription"
-              variant="outline"
-              className="px-7 py-3.5 text-sm tracking-[.04em]"
-            >
-              Soutenir la souscription
             </Button>
           </div>
         </Container>

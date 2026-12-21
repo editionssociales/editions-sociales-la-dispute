@@ -18,8 +18,8 @@ import type { Book, EditionSlug } from "@/lib/types";
  * modèle). On lit `getAllBooks`/`getBoutiqueBooks` (déjà exportés, données
  * complètes, même data-cache tagué `catalogue`). Ce module est la SEULE
  * lecture catalogue restante au build depuis que les fiches sont lazy
- * (`generateStaticParams` vide, quota Neon) — avec l'accueil, la
- * souscription et le panier, tous dédupliqués sur la même rafale. Absent
+ * (`generateStaticParams` vide, quota Neon) — avec l'accueil
+ * et le panier, tous dédupliqués sur la même rafale. Absent
  * (`null`) → pas de `lastModified` sur cette entrée plutôt qu'une date
  * inventée. Pages statiques (contenu éditorial Payload sans date exposée
  * ici) : pas de `lastModified` non plus.
@@ -40,7 +40,6 @@ const STATIC_PATHS = [
   // l'accueil — les lister ferait indexer des URLs sans contenu propre.
   "/editions/editions-sociales",
   "/editions/la-dispute",
-  "/souscription",
   "/rencontres",
   "/nos-maisons",
   "/contact",

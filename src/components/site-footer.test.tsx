@@ -84,9 +84,10 @@ describe("SiteFooter — structure compacte", () => {
 
   it("garde tous les liens du plan du site dans une seule nav", () => {
     expect(html.match(/aria-label="Plan du site"/g)).toHaveLength(1);
-    for (const href of ["/panier", "/souscription", "/contact", "/catalogue"]) {
+    for (const href of ["/panier", "/contact", "/catalogue"]) {
       expect(html).toContain(`href="${href}"`);
     }
+    expect(html).not.toContain("souscription");
   });
 
   it("n'affiche « Suivez-nous » que si des réseaux sont saisis", () => {
